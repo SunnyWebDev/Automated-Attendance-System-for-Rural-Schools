@@ -1,44 +1,56 @@
 # Automated Attendance System for Rural Schools
 
-A lightweight project starter for building an attendance platform designed for low-connectivity school environments.
+A lightweight, offline-first web prototype for recording classroom attendance in low-connectivity environments.
 
-## Vision
+## What is implemented
 
-Rural schools often face challenges with:
-- unreliable internet connectivity,
-- limited hardware resources,
-- manual attendance registers that are hard to audit.
+This repository now includes a runnable front-end MVP with:
+- class creation,
+- student enrollment by class,
+- attendance marking by class and date,
+- local persistence using browser `localStorage`,
+- CSV export of attendance records,
+- basic attendance summary metrics.
 
-This repository initializes the project with a clear direction and baseline documentation.
+## Why this helps rural schools
 
-## Core Goals
+- **Works without always-on internet:** data is saved in the browser locally.
+- **Simple workflow for teachers:** add class, add students, mark attendance.
+- **Portable records:** CSV export can be shared with administrators.
 
-1. **Offline-first attendance capture** for teachers.
-2. **Simple student roster management** by class.
-3. **Reliable sync workflow** whenever connectivity is available.
-4. **Transparent reporting** for school administrators.
+## Run locally
 
-## Suggested MVP Features
+Because this is a static web app, you can run it with any static server.
 
-- Student and classroom records.
-- Daily attendance marking (present/absent/late).
-- Date-wise and class-wise attendance summaries.
-- Data export (CSV/PDF) for reporting.
+### Option 1: Python
 
-## Proposed Tech Direction
+```bash
+python3 -m http.server 8000
+```
 
-- **Frontend:** Mobile-friendly web app (PWA) for low-end devices.
-- **Backend:** REST API with local persistence.
-- **Database:** SQLite (edge/local) with future migration path to PostgreSQL.
-- **Deployment:** Low-cost VM or on-premise mini-server for schools with intermittent internet.
+Then open:
 
-## Next Steps
+```text
+http://localhost:8000
+```
 
-1. Define detailed user stories with teachers and administrators.
-2. Finalize data model for students, classes, sessions, and attendance records.
-3. Build an MVP attendance workflow with offline sync.
-4. Pilot in one school and iterate based on field feedback.
+### Option 2: Open file directly
+
+You may open `index.html` directly in a browser. A local server is still recommended.
+
+## Project structure
+
+- `index.html` – UI layout and form sections.
+- `styles.css` – responsive styling.
+- `app.js` – attendance logic, persistence, and CSV export.
+
+## Next development steps
+
+1. Add authentication for teachers/admin roles.
+2. Add backend API and database sync for multi-device usage.
+3. Add monthly/class-specific reports with printable format.
+4. Package as a Progressive Web App (PWA) for better offline behavior.
 
 ## Contributing
 
-Contributions are welcome. Please open an issue describing the feature or bug before submitting changes.
+Contributions are welcome. Please open an issue first describing your feature request or bug report.

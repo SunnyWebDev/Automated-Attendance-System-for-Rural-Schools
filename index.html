@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Automated Attendance System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="container">
+      <h1>Automated Attendance System</h1>
+      <p class="subtitle">Rural Schools • Offline-First Prototype</p>
+    </header>
+
+    <main class="container layout">
+      <section class="panel">
+        <h2>Class Setup</h2>
+        <form id="class-form" class="stack">
+          <label>
+            Class Name
+            <input id="class-name" type="text" placeholder="e.g., Grade 5" required />
+          </label>
+          <button type="submit">Add Class</button>
+        </form>
+
+        <form id="student-form" class="stack top-gap">
+          <label>
+            Select Class
+            <select id="class-select" required></select>
+          </label>
+          <label>
+            Student Name
+            <input id="student-name" type="text" placeholder="e.g., Amina Yusuf" required />
+          </label>
+          <button type="submit">Add Student</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Mark Attendance</h2>
+        <form id="attendance-form" class="stack">
+          <label>
+            Class
+            <select id="attendance-class" required></select>
+          </label>
+          <label>
+            Date
+            <input id="attendance-date" type="date" required />
+          </label>
+        </form>
+
+        <div id="attendance-list" class="attendance-list"></div>
+        <div class="actions">
+          <button id="save-attendance" type="button">Save Attendance</button>
+          <button id="export-csv" type="button" class="secondary">Export CSV</button>
+        </div>
+      </section>
+
+      <section class="panel full-width">
+        <h2>Summary</h2>
+        <div id="summary"></div>
+      </section>
+    </main>
+
+    <template id="student-row-template">
+      <div class="student-row">
+        <span class="student-name"></span>
+        <select class="status-select">
+          <option value="present">Present</option>
+          <option value="absent">Absent</option>
+          <option value="late">Late</option>
+        </select>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
